@@ -1,0 +1,44 @@
+[
+ {
+  "course": "Internet Basics",
+  "n": 1,
+  "slug": "internet-basics",
+  "path": "ep01-how-the-internet-works",
+  "live": "2026-12-12T04:45:00"
+ },
+ {
+  "course": "Internet Basics",
+  "n": 2,
+  "slug": "internet-basics",
+  "path": "ep02-ip-addresses",
+  "live": "2026-12-19T06:45:00"
+ },
+ {
+  "course": "Internet Basics",
+  "n": 3,
+  "slug": "internet-basics",
+  "path": "ep03-dns",
+  "live": "2026-12-19T10:15:00"
+ },
+ {
+  "course": "Internet Basics",
+  "n": 4,
+  "slug": "internet-basics",
+  "path": "ep04-http-https",
+  "live": "2026-12-26T04:45:00"
+ },
+ {
+  "course": "Internet Basics",
+  "n": 5,
+  "slug": "internet-basics",
+  "path": "ep05-tcp-udp-ports",
+  "live": "2027-01-02T04:45:00"
+ },
+ {
+  "course": "Internet Basics",
+  "n": 6,
+  "slug": "internet-basics",
+  "path": "ep06-wifi-routers-home-network",
+  "live": "2027-01-09T04:45:00"
+ }
+]

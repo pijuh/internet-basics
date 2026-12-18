@@ -1,0 +1,17 @@
+# verify.log — Internet Basics ep01 — run 2026-11-21T11:47Z in Ubuntu 24.04 container
+
+$ node -v
+v22.23.5
+
+$ node packets.js
+Sent 5 packets:
+[
+  { seq: 0, data: 'Hello Se' },
+  { seq: 1, data: 'ekers, w' },
+  { seq: 2, data: 'elcome t' },
+  { seq: 3, data: 'o the in' },
+  { seq: 4, data: 'ternet!' }
+]
+Arrival order: 2, 0, 4, 1, 3
+Rebuilt: Hello Seekers, welcome to the internet!
+(exit 0)

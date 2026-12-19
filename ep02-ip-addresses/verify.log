@@ -1,0 +1,44 @@
+# verify.log — Internet Basics ep02 — run 2026-11-21T11:47Z in Ubuntu 24.04 container
+# Setup note: the 'ip' tool was not preinstalled; installed with 'apt-get install -y iproute2' before recording.
+
+$ node -v
+v22.23.5
+
+$ hostname -I
+192.0.2.2 
+
+$ ip -brief addr
+lo               UNKNOWN        127.0.0.1/8 
+ifb0             DOWN           
+ifb1             DOWN           
+eth0             UP             192.0.2.2/24 
+
+$ ip route
+default via 192.0.2.1 dev eth0 
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.2 
+
+$ node classify-ip.js
+192.168.1.10   -> private
+10.0.0.5       -> private
+172.16.4.2     -> private
+172.32.0.1     -> public
+127.0.0.1      -> loopback
+8.8.8.8        -> public
+256.1.1.1      -> invalid
+hello          -> invalid
+(exit 0)
+
+$ node classify-ip.js $(hostname -I)
+192.0.2.2      -> public
+(exit 0)
+
+$ node hello-localhost.js     (left running in a first terminal)
+Listening on http://127.0.0.1:4000
+
+$ curl http://127.0.0.1:4000     (second terminal)
+Hello from 127.0.0.1
+(exit 0)
+
+$ curl http://localhost:4000     (second terminal)
+Hello from 127.0.0.1
+(exit 0)

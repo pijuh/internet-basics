@@ -1,0 +1,154 @@
+# verify.log — Internet Basics #3: DNS (ep03-dns)
+# Generated 2026-11-26 18:15 UTC on the Gasine PC (Windows 11, Git Bash). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v24.11.0, npm 11.11.0
+
+## ./
+
+$ node -v
+v24.11.0
+[exit 0]
+
+$ node dns-ttl.js
+Name: example.com
+  172.66.147.243  ttl=146
+  104.20.23.154  ttl=146
+[exit 0]
+
+$ node dns-ttl.js example.org
+Name: example.org
+  172.66.157.237  ttl=300
+  104.20.26.136  ttl=300
+[exit 0]
+
+$ node dns-missing.js
+Lookup failed: ENOTFOUND
+[exit 0]
+
+$ nslookup example.com
+Non-authoritative answer:
+
+Server:  UnKnown
+Address:  fe80::1
+
+Name:    example.com
+Addresses:  2606:4700:10::ac42:93f3
+	  2606:4700:10::6814:179a
+	  104.20.23.154
+	  172.66.147.243
+[exit 0]
+
+$ nslookup -type=NS .
+Non-authoritative answer:
+
+Server:  UnKnown
+Address:  fe80::1
+
+(root)	nameserver = a.root-servers.net
+(root)	nameserver = b.root-servers.net
+(root)	nameserver = c.root-servers.net
+(root)	nameserver = d.root-servers.net
+(root)	nameserver = e.root-servers.net
+(root)	nameserver = f.root-servers.net
+(root)	nameserver = g.root-servers.net
+(root)	nameserver = h.root-servers.net
+(root)	nameserver = i.root-servers.net
+(root)	nameserver = j.root-servers.net
+(root)	nameserver = k.root-servers.net
+(root)	nameserver = l.root-servers.net
+(root)	nameserver = m.root-servers.net
+[exit 0]
+
+$ nslookup -type=NS com
+Non-authoritative answer:
+
+Server:  UnKnown
+Address:  fe80::1
+
+com	nameserver = b.gtld-servers.net
+com	nameserver = l.gtld-servers.net
+com	nameserver = e.gtld-servers.net
+com	nameserver = g.gtld-servers.net
+com	nameserver = m.gtld-servers.net
+com	nameserver = c.gtld-servers.net
+com	nameserver = d.gtld-servers.net
+com	nameserver = a.gtld-servers.net
+com	nameserver = i.gtld-servers.net
+com	nameserver = k.gtld-servers.net
+com	nameserver = h.gtld-servers.net
+com	nameserver = j.gtld-servers.net
+com	nameserver = f.gtld-servers.net
+[exit 0]
+
+$ nslookup -type=NS example.com
+Non-authoritative answer:
+
+Server:  UnKnown
+Address:  fe80::1
+
+example.com	nameserver = elliott.ns.cloudflare.com
+example.com	nameserver = hera.ns.cloudflare.com
+[exit 0]
+
+$ nslookup example.com elliott.ns.cloudflare.com
+Server:  elliott.ns.cloudflare.com
+Address:  108.162.195.228
+
+Name:    example.com
+Addresses:  2606:4700:10::6814:179a
+	  2606:4700:10::ac42:93f3
+	  172.66.147.243
+	  104.20.23.154
+[exit 0]
+
+$ nslookup -type=MX example.com
+Non-authoritative answer:
+
+Server:  UnKnown
+Address:  fe80::1
+
+example.com	MX preference = 0, mail exchanger = (root)
+[exit 0]
+
+$ nslookup exmaple-typo-check.com
+*** UnKnown can't find exmaple-typo-check.com: Non-existent domain
+
+Server:  UnKnown
+Address:  fe80::1
+[exit 0]
+
+$ nslookup no-such-name-xyz.invalid
+*** UnKnown can't find no-such-name-xyz.invalid: Non-existent domain
+
+Server:  UnKnown
+Address:  fe80::1
+[exit 0]
+
+$ nslookup example.com 8.8.8.8
+Non-authoritative answer:
+
+Server:  dns.google
+Address:  8.8.8.8
+
+Name:    example.com
+Addresses:  2606:4700:10::ac42:93f3
+	  2606:4700:10::6814:179a
+	  172.66.147.243
+	  104.20.23.154
+[exit 0]
+
+$ powershell -NoProfile -Command "Resolve-DnsName example.com -Type A | Format-Table Name,Type,TTL,IPAddress -AutoSize | Out-String -Width 200; Start-Sleep -Seconds 3; Resolve-DnsName example.com -Type A | Format-Table Name,Type,TTL,IPAddress -AutoSize | Out-String -Width 200"
+
+Name        Type TTL IPAddress     
+----        ---- --- ---------     
+example.com    A  82 172.66.147.243
+example.com    A  82 104.20.23.154 
+
+
+
+
+Name        Type TTL IPAddress     
+----        ---- --- ---------     
+example.com    A  79 104.20.23.154 
+example.com    A  79 172.66.147.243
+[exit 0]

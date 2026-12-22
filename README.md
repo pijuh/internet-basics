@@ -23,9 +23,9 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | #1 | How the Internet Actually Works | Sat 12 Dec 2026, 04:45 | [watch](https://www.youtube.com/watch?v=tO64yJa5OEo) | [open](https://academy.pijuh.com/courses/internet-basics/episode/1) | [ep01-how-the-internet-works](ep01-how-the-internet-works/) |
 | #2 | IP Addresses Explained | Sat 19 Dec 2026, 06:45 | [watch](https://www.youtube.com/watch?v=OJLkc-1vpD8) | [open](https://academy.pijuh.com/courses/internet-basics/episode/2) | [ep02-ip-addresses](ep02-ip-addresses/) |
 | #3 | DNS, How Names Become Addresses | Sat 19 Dec 2026, 10:15 | [watch](https://www.youtube.com/watch?v=ZvS9tAH6760) | [open](https://academy.pijuh.com/courses/internet-basics/episode/3) | [ep03-dns](ep03-dns/) |
-| #4 | HTTP and HTTPS | Sat 26 Dec 2026, 04:45 | at 04:45 | [open](https://academy.pijuh.com/courses/internet-basics/episode/4) | added 26 Dec |
-| #5 | TCP, UDP and Ports | Sat 02 Jan 2027, 04:45 | at 04:45 | [open](https://academy.pijuh.com/courses/internet-basics/episode/5) | added 02 Jan |
-| #6 | Wi-Fi, Routers and Your Home Network | Sat 09 Jan 2027, 04:45 | at 04:45 | [open](https://academy.pijuh.com/courses/internet-basics/episode/6) | added 09 Jan |
+| #4 | HTTP and HTTPS | Wed 23 Dec 2026, 13:00 | at 13:00 | [open](https://academy.pijuh.com/courses/internet-basics/episode/4) | added 23 Dec |
+| #5 | TCP, UDP and Ports | Thu 24 Dec 2026, 07:00 | at 07:00 | [open](https://academy.pijuh.com/courses/internet-basics/episode/5) | added 24 Dec |
+| #6 | Wi-Fi, Routers and Your Home Network | Thu 24 Dec 2026, 20:30 | at 20:30 | [open](https://academy.pijuh.com/courses/internet-basics/episode/6) | added 24 Dec |
 
 ## Your turn challenges
 

@@ -1,0 +1,54 @@
+# verify.log — Internet Basics #5: TCP, UDP and ports (ep05-tcp-udp-ports)
+# Generated 2026-12-02 21:30 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# Servers run in the background on this machine (127.0.0.1). Their own output goes to tcp.log and udp.log, shown below.
+
+## ./
+
+$ (node tcp-server.js > tcp.log 2>&1 &); (node udp-server.js > udp.log 2>&1 &); sleep 1; cat tcp.log udp.log
+TCP server listening on port 4000
+UDP server listening on port 4001
+[exit 0]
+
+$ node tcp-client.js
+connected: local port 56656 -> server port 4000
+server says: Order received: 1 Chai
+connection closed
+[exit 0]
+
+$ node udp-client.js
+sent, no reply expected
+[exit 0]
+
+$ sleep 0.3; cat tcp.log; echo ---; cat udp.log
+TCP server listening on port 4000
+connection from 127.0.0.1:56656
+received: 1 Chai
+client closed the connection
+---
+UDP server listening on port 4001
+datagram from 127.0.0.1:49992: table 4 is ready
+[exit 0]
+
+$ ss -tuln | grep -E "State|:400[01] "
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0            0.0.0.0:4001       0.0.0.0:*          
+tcp   LISTEN 0      511          0.0.0.0:4000       0.0.0.0:*          
+[exit 0]
+
+$ node port-in-use.js
+EADDRINUSE: listen EADDRINUSE: address already in use 0.0.0.0:4000
+[exit 0]
+
+$ node nobody-listening.js
+UDP: sent, and nobody can tell us it was lost
+TCP: ECONNREFUSED (connect ECONNREFUSED 127.0.0.1:4999)
+[exit 0]
+
+## ./
+
+$ pkill -f "node [t]cp-server.js"; pkill -f "node [u]dp-server.js"; rm -f tcp.log udp.log; echo "servers stopped"
+servers stopped
+[exit 0]

@@ -1,0 +1,29 @@
+# verify.log — Internet Basics #6: Wi-Fi, routers and your home network (internet-basics/ep06-wifi-routers-home-network)
+# Generated 2026-12-09 21:22 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# Node v22.23.5 and iproute2 in the build container. dhcp.js and nat.js are teaching models, not real DHCP or NAT.
+
+## ./
+
+$ node dhcp.js
+Wanjiku's phone  -> 192.168.1.100  gateway 192.168.1.1  lease 24 h
+Laptop           -> 192.168.1.101  gateway 192.168.1.1  lease 24 h
+Smart TV         -> 192.168.1.102  gateway 192.168.1.1  lease 24 h
+Wanjiku's phone  -> 192.168.1.100  gateway 192.168.1.1  lease 24 h
+[exit 0]
+
+$ node nat.js
+OUT 192.168.1.100:51515 -> 142.250.74.46:443   becomes   203.0.113.7:40000 -> 142.250.74.46:443
+OUT 192.168.1.101:51515 -> 142.250.74.46:443   becomes   203.0.113.7:40001 -> 142.250.74.46:443
+IN  142.250.74.46:443 -> 203.0.113.7:40000   forwarded to 192.168.1.100:51515
+IN  142.250.74.46:443 -> 203.0.113.7:40001   forwarded to 192.168.1.101:51515
+IN  198.51.100.9:443 -> 203.0.113.7:45000   dropped: no table entry
+[exit 0]
+
+# The build machine is a cloud container. Its own route table (real), for the "default gateway" idea:
+$ ip route
+default via 192.0.2.1 dev eth0 
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.2 
+[exit 0]
